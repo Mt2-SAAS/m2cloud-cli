@@ -33,7 +33,7 @@ procname="/usr/local/bin/m2cloud"
 # `m2cloud run` never daemonizes itself (ADR-009): it stays in the foreground
 # and daemon(8) supervises it as the dedicated user, tracking it with a
 # pidfile so `rc.d` stop/status work.
-command_args="-f -p ${pidfile} -u ${m2cloud_agent_user} ${procname} run --config ${m2cloud_agent_config}"
+command_args="-f -p ${pidfile} -u ${m2cloud_agent_user}:${m2cloud_agent_group} ${procname} run --config ${m2cloud_agent_config}"
 
 start_precmd="m2cloud_agent_prestart"
 
