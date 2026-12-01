@@ -316,6 +316,9 @@ install -m 0555 "$RCD_SRC" "$RCD_DST" || die "cannot install ${RCD_DST}"
 
 mkdir -p "$DATA_DIR" || die "cannot create ${DATA_DIR}"
 chown -R "$SVC_USER":"$SVC_USER" "$DATA_DIR" || die "cannot chown ${DATA_DIR}"
+# state.db (bbolt) and identity.json live here and are opened by the service
+# user; 0750 keeps the tree private to root+the service group.
+chmod 0750 "$DATA_DIR" || die "cannot chmod ${DATA_DIR}"
 FILES_STATUS="installed"
 
 # --- 5. Pair ----------------------------------------------------------------
