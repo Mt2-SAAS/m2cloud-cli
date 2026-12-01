@@ -33,19 +33,12 @@ procname="/usr/local/bin/m2cloud"
 # `m2cloud run` never daemonizes itself (ADR-009): it stays in the foreground
 # and daemon(8) supervises it as the dedicated user, tracking it with a
 # pidfile so `rc.d` stop/status work.
-command_args="-f -p ${pidfile} -u ${m2cloud_agent_user}:${m2cloud_agent_group} ${procname} run --config ${m2cloud_agent_config}"
+command_args="-f -p ${pidfile} -u ${m2cloud_agent_user} ${procname} run --config ${m2cloud_agent_config}"
 
 start_precmd="m2cloud_agent_prestart"
 
 m2cloud_agent_prestart()
 {
-	# daemon(8) writes the pidfile only AFTER dropping privileges to
-	# m2cloud_agent_user, and /var/run is root-only: seed the file as root
-	# and hand it over so the drop succeeds.
-	if [ ! -e "${pidfile}" ]; then
-		install -o "${m2cloud_agent_user}" -m 0644 /dev/null "${pidfile}" \
-			|| err 1 "m2cloud_agent: cannot create ${pidfile} owned by ${m2cloud_agent_user}"
-	fi
 	if [ ! -f "${m2cloud_agent_config}" ]; then
 		err 1 "m2cloud_agent: config file ${m2cloud_agent_config} does not exist"
 	fi
